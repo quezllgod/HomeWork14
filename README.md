@@ -8,28 +8,35 @@ Lark, для записи таблиц — библиотека tomli-w.
 
 ## Установка и проверка
 
-Нужны Python 3.11 или новее и pip. Из корня проекта в Bash выполните
-следующие команды. Отдельная компиляция не требуется.
+Нужны Python 3.11 или новее и pip. Компиляция не требуется.
+Выполняйте команды из корня проекта. Для Windows в PowerShell используйте
 
-```sh
+~~~powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\run.bat -i examples\audio.conf
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+~~~
+
+В Linux и macOS используйте
+
+~~~sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+./run.sh --input examples/audio.conf
 python -m unittest discover -s tests -v
-./run.sh --input examples/audio.conf > audio.toml
-```
+~~~
 
-В Windows запустите `run.bat` двойным щелчком. Скрипт создаёт `.venv`,
-устанавливает библиотеки и запускает `demo.py`. Функция `demo` выводит
-оба примера и сохраняет результаты в `output/audio.toml` и `output/garden.toml`.
-
-В Windows можно вызвать модуль напрямую через
-`python -m src -i examples/audio.conf` после установки зависимостей.
+Скрипт Windows выбирает Python из `.venv`, если окружение создано,
+иначе вызывает `python`. В Bash скрипт вызывает `python3`.
+Для запуска без скриптов используйте `python -m src -i examples/audio.conf`
+в окружении с установленными библиотеками.
 
 ## Параметры и ошибки
 
 Ключ `-i` или `--input` задаёт обязательный путь к файлу UTF-8.
-Ключ `-h` выводит справку. Без перенаправления TOML появится в терминале.
+Ключ `-h` выводит справку. Программа выводит TOML в stdout.
 Код завершения 0 означает успех, 1 — ошибку чтения или обработки,
 2 — неверные аргументы. Диагностика идёт в stderr. При синтаксической
 ошибке программа показывает строку, столбец и место в тексте.
@@ -53,6 +60,10 @@ python -m unittest discover -s tests -v
 от деления. Словарь можно подставить целиком через `?(name)`.
 
 ## Примеры запуска
+
+В PowerShell замените `./run.sh` на `.\run.bat`. Для отдельной демонстрации
+выполните `python demo.py` в активном окружении. Функция `demo` запускает
+обе конфигурации и сохраняет результаты в каталоге `output`.
 
 ### Звуковая карта
 
