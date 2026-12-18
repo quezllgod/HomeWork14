@@ -19,6 +19,7 @@ python -m unittest discover -s tests -v
 ./run.sh --input examples/audio.conf > audio.toml
 ```
 
+В Windows запустите `run.bat` двойным щелчком. Скрипт создаёт `.venv`,\nустанавливает библиотеки и запускает `demo.py`. Функция `demo` выводит\nоба примера и сохраняет результаты в `output/audio.toml` и `output/garden.toml`.\n
 В Windows можно вызвать модуль напрямую через
 `python -m src -i examples/audio.conf` после установки зависимостей.
 
