@@ -81,3 +81,37 @@ class LanguageTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(result.stdout, "")
             self.assertTrue(result.stderr)
+
+    def test_function_comments(self):
+        source = """sqrt: 0b100
+        {x: ?(sqrt <!-- корень --> (sqrt));
+         y: ?(mod // остаток
+         (sqrt, 3));}"""
+        self.assertEqual(convert(source), {"x": 2.0, "y": 1})
+
+    def test_nested_constants(self):
+        source = """n: 0B11
+        d: {inside: {x: ?(n + 1);};}
+        {a: ?(d); b: ?(d);}"""
+        item = {"inside": {"x": 4}}
+        self.assertEqual(convert(source), {"a": item, "b": item})
+
+    def test_invalid_calls(self):
+        for expr in ("mod(2)", "sqrt(1,2)", "max(1,2)", "1 +", "0b102"):
+            with self.subTest(expr=expr):
+                with self.assertRaisesRegex(ValueError, "синтаксиса"):
+                    convert("{x:?(" + expr + ");}")
+
+    def test_empty_document_table(self):
+        self.assertEqual(convert("<!-- пустой словарь --> {}"), {})
+
+    def test_position(self):
+        result = run_cli("-i", "run.sh")
+        self.assertIn("строка 1, столбец 1", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_required_key(self):
+        for args in (["examples/audio.conf"], ["--in", "examples/audio.conf"]):
+            result = run_cli(*args)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
