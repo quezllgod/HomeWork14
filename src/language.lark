@@ -1,0 +1,28 @@
+start: declaration* dictionary
+declaration: NAME ":" value
+dictionary: "{" field* "}"
+field: NAME ":" value ";"
+?value: binary | dictionary | calculation
+binary: BIN
+calculation: "?(" expr ")"
+?expr: expr "+" term -> add
+     | expr "-" term -> sub
+     | term
+?term: term "*" atom -> mul
+     | term "/" atom -> div
+     | atom
+?atom: binary | INT -> integer
+     | NAME -> reference
+     | "(" expr ")"
+     | _SQRT "(" expr ")" -> root
+     | _MOD "(" expr "," expr ")" -> remainder
+     | calculation
+BIN.2: /0[bB][01]+/
+NAME: /[a-zA-Z]+/
+%import common.INT
+%import common.WS
+%ignore WS
+%ignore /\/\/[^\n]*/
+%ignore /<!--(?s:.*?)-->/
+_SQRT.3: /sqrt(?=\s*\()/
+_MOD.3: /mod(?=\s*\()/
