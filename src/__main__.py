@@ -12,7 +12,8 @@ from .parser import parse
 
 def main():
     """Прочитать файл и вывести документ либо диагностику."""
-    parser = argparse.ArgumentParser(description="Конвертер в TOML")
+    parser = argparse.ArgumentParser(allow_abbrev=False,
+                                     description="Конвертер в TOML")
     parser.add_argument("-i", "--input", type=Path, required=True,
                         help="путь к конфигурации UTF-8")
     args = parser.parse_args()
